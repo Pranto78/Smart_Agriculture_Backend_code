@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const sensorRoutes = require("./routes/sensorRoutes");
+const startSerialReader = require("./serialReader");
 
 const app = express();
 
@@ -22,6 +23,8 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB Atlas connected successfully");
+
+    startSerialReader();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);

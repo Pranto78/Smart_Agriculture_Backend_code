@@ -87,4 +87,5 @@ const sensorLogSchema = new mongoose.Schema(
   },
 );
 
-module.exports = mongoose.model("SensorLog", sensorLogSchema);
+module.exports =
+  mongoose.models.SensorLog || mongoose.model("SensorLog", sensorLogSchema);
